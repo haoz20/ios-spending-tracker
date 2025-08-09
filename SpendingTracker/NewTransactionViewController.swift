@@ -22,13 +22,16 @@ class NewTransactionViewController: UIViewController {
     
     @IBAction func newTransactionClicked() {
         
+        let isExpense = segmentControl.selectedSegmentIndex == 0
+        
         if let name = nameTextField.text,
            let emoji = emojiTextField.text,
            let amount = Double(amountTextField.text ?? "0") {
             
             let newTransaction = Transaction(emoji: emoji,
                                              title: name,
-                                             amount: amount)
+                                             amount: amount,
+                                             isExpense: isExpense)
             
             transactions.append(newTransaction)
             
